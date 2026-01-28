@@ -1,0 +1,23 @@
+Order Management App - Status Snapshot (28 Jan 2026)
+
+Current Stage
+- Login + roles with default admin bootstrap; stacked navigation between login and dashboard modules.
+- SQLite bootstraps/migrates automatically; seeds default products; stock tables/columns enforced.
+- Core CRUD: orders create/update/status; customers add/edit with validation; products search/add/edit and admin-only delete with in-use guard.
+- Analytics: KPIs plus charts; date and product filters; empty-state handling.
+- Stock: low-stock indicator, restock/consume actions, reorder thresholds, transaction history; orders reserve stock on creation.
+- Settings (admin): DB create/reset, insert defaults/admin, CSV exports (orders/customers/products/analytics + JSON summary), add/delete users/admins, change roles with last-admin safety.
+- UI/UX: responsive card layouts with the QSS theme.
+
+Gaps / Still To Build
+- Orders: delete/history/reporting; delete helper exists but not wired to UI.
+- Customers: delete/duplicate detection/order history; placeholder banner remains.
+- Auth hardening: no password reset, lockout, or activity logging; static default admin credentials.
+- Product/inventory depth: no categories, suppliers, images, or automated replenishment rules.
+- Reliability/ops: no automated tests, logging stubbed, no backup/restore; unused UI component stubs remain.
+
+Suggested Next Steps
+- Add admin-gated delete flows for orders/customers with confirmations and in-use checks.
+- Strengthen auth and safety: password reset, lockout policy, activity logging, DB backup/restore from Settings.
+- Expand inventory model: suppliers, categories, and optional SKU fields; consider stock valuation report.
+- Add automated smoke tests (headless PyQt launch, repo CRUD, analytics payload) and enable structured logging.

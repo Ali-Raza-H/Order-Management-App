@@ -1,0 +1,453 @@
+Project Title
+Order Management Dashboard
+
+Project Overview
+The Order Management Dashboard is a desktop based business management system designed for a small custom PC building company. The system centralizes the management of orders, customers, products, stock, analytics, and system settings into a single modern interface.
+
+The application is built using Python, PyQt5, and SQLite, providing a lightweight yet powerful solution that runs entirely offline. It focuses on usability, data persistence, and scalability, allowing future expansion without major redesign.
+
+The system follows a modular architecture where each major business function is separated into its own interface section while sharing a common database backend. The UI uses a consistent modern dark theme with a light blue accent scheme, enforced using Qt Style Sheets (QSS).
+
+Project Aim and Objectives
+
+Primary Aim
+To design and develop a functional order management system that allows a business to efficiently manage customers, products, and orders using a graphical user interface connected to a relational database.
+
+Objectives
+
+Provide a modern, user friendly dashboard interface
+
+Store and manage persistent business data using SQLite
+
+Allow creation, viewing, and updating of orders
+
+Maintain structured customer and product records
+
+Implement login and role based access control (admin and staff)
+
+Provide a full analytics dashboard with charts and business metrics
+
+Ensure consistent styling across all pages using QSS
+
+Demonstrate good software engineering practices suitable for an A Level Computer Science project
+
+System Architecture
+Technologies Used
+
+Python 3 (core programming language)
+
+PyQt5 (GUI framework)
+
+SQLite (embedded relational database)
+
+QSS (Qt Style Sheets for styling)
+
+Matplotlib (embedded charts in analytics)
+
+Architecture Style
+
+Desktop application (offline first)
+
+Modular design separating:
+
+UI logic and page navigation
+
+Database logic and queries
+
+Reusable UI components
+
+Styling and assets
+
+Utility functions and validation
+
+Core Interface Structure
+
+The application opens on a Login page. After successful authentication, the user is taken to the Dashboard, which acts as a central navigation hub. From the dashboard the user can access the main modules:
+
+Orders
+
+Customers
+
+Products
+
+Stock
+
+Analytics
+
+Settings
+
+Navigation is handled using a stacked widget system to ensure smooth transitions between pages without opening multiple windows. Role based access control ensures that staff only see and use what they are permitted to use, while admins have full access.
+
+Feature Breakdown
+1. Authentication Module (Login and Access Levels)
+
+This module protects the system from unauthorized use.
+
+Implemented Features (Required)
+
+Login page shown before dashboard
+
+User accounts stored in SQLite
+
+Passwords stored securely using hashing (not plain text)
+
+Roles and access levels:
+
+Admin: full access to all modules and settings
+
+Staff: restricted access (no destructive actions and limited settings)
+
+Logout functionality that returns to login screen
+
+Planned Future Features
+
+Password reset workflow
+
+Account locking after too many failed attempts
+
+User activity logging
+
+2. Orders Module
+
+The Orders module is the core operational component of the system.
+
+Implemented Features (Required)
+
+Add new orders:
+
+Choose existing customer from dropdown
+
+Choose existing product from dropdown
+
+Choose status (Pending, Processing, Completed, Cancelled)
+
+Optional notes
+
+Auto generated order date
+
+Stored with foreign key relationships
+
+View orders:
+
+Table view of all orders
+
+Order ID, customer name, product name, status, order date, delivery date (optional)
+
+Search and filter:
+
+Search by customer name or product name
+
+Filter by status
+
+Filter by date range (optional for MVP but recommended)
+
+Edit orders:
+
+Update status, notes, delivery date
+
+Changes saved to database
+
+Planned Future Features
+
+Order deletion (admin only)
+
+Order history reports
+
+Export orders to CSV
+
+3. Customers Module
+
+Manages all customer data and allows editing.
+
+Implemented Features (Required)
+
+Add customers:
+
+First name, surname, email, phone, address
+
+Field validation and required fields enforced
+
+View customers:
+
+Table listing customer ID and key details
+
+Search and filter:
+
+Search by name, email, phone
+
+Edit customer information:
+
+Update existing customer record and save to database
+
+Planned Future Features
+
+Customer deletion (admin only)
+
+Duplicate detection based on email or phone
+
+Customer order history view
+
+4. Products Module
+
+Manages the PC builds and services offered by the business.
+
+Implemented Features (Required)
+
+View products:
+
+Table listing product name, price, notes
+
+Add products:
+
+Name, numeric price, optional notes
+
+Input validation for prices
+
+Edit products:
+
+Update price and notes
+
+Delete products:
+
+Admin only
+
+Prevent deletion if product is used in existing orders (recommended constraint)
+
+Planned Future Features
+
+Product categories
+
+Supplier tracking
+
+Product images
+
+5. Stock Module
+
+Inventory management for builds and components.
+
+Current Implementation
+
+Placeholder interface with clear layout ready for expansion
+
+Planned Features
+
+Track stock levels per product or component
+
+Low stock warnings
+
+Stock usage tied to order completion
+
+Automatic reorder logic
+
+6. Analytics Module (Charts and Business Metrics)
+
+Provides business insights using charts and summary statistics.
+
+Implemented Features (Required)
+Analytics must contain graphs and charts with useful business metrics including:
+
+Core KPI cards
+
+Total orders
+
+Total customers
+
+Total products
+
+Total revenue (from orders)
+
+Average order value
+
+Completed order rate
+
+Pending order rate
+
+Charts and graphs
+
+Orders by status (bar chart or pie chart)
+
+Orders over time (line chart by day or month)
+
+Revenue over time (line chart)
+
+Top selling products (bar chart)
+
+Orders per customer (top customers by order count)
+
+Average delivery time (if delivery date exists)
+
+Conversion style metric: Pending to Completed ratio
+
+Filters
+
+Date range filter (this month, last 30 days, this year, custom)
+
+Optional product filter
+
+Planned Future Analytics
+
+Customer retention style metrics
+
+Seasonal patterns
+
+Stock impact analytics
+
+7. Settings Module
+
+System level operations and admin tools.
+
+Implemented Features (Required)
+
+Database management tools:
+
+Create or reset database (admin only)
+
+Insert default products
+
+Insert default admin user if missing
+
+Clear data with confirmation prompt (admin only)
+
+UI feedback:
+
+Success and error messages displayed in the UI
+
+Planned Future Features
+
+Export data (CSV)
+
+Backup and restore database
+
+User management UI (create users, change roles)
+
+Validation and Error Handling
+
+Required fields validated before insertion
+
+Numeric validation for prices and phone length checks (basic)
+
+Email format validation (basic)
+
+All database operations wrapped in try except to prevent crashes
+
+User friendly status messages for success and failure
+
+Confirmation dialogs for destructive actions (delete, clear DB, reset)
+
+Data Persistence
+
+Data stored in a local SQLite database file
+
+Data persists between restarts
+
+Referential integrity maintained using foreign keys
+
+Users table stores hashed passwords and roles
+
+Scalability and Future Expansion
+
+The system supports future growth through:
+
+Modular UI pages
+
+Reusable widgets and components
+
+Clear separation of UI and database logic
+
+Extensible schema with room for additional tables such as stock logs and audit logs
+
+Analytics designed to expand with new KPIs and charts
+
+Optimal Folder Structure (recommended)
+
+This structure is clean, scalable, and makes the documentation easier because every file has a clear job.
+
+order-management-dashboard/
+  README.md
+  requirements.txt
+  Project Description.txt
+  report/
+    Analysis.txt
+    Design.txt
+    Testing.txt
+    Evaluation.txt
+    screenshots/
+      login.png
+      dashboard.png
+      orders.png
+      analytics.png
+
+  app/
+    main.py                      # entry point (starts QApplication)
+    config.py                    # app constants, DB path, theme names
+    resources/
+      styles/
+        styles.qss               # main stylesheet
+      icons/
+        app_icon.ico
+        logo.svg
+
+    ui/
+      window.py                  # MainWindow, stacked widget navigation
+      login_page.py              # Login UI
+      dashboard_page.py          # Dashboard hub UI
+      orders_page.py             # Orders UI
+      customers_page.py          # Customers UI
+      products_page.py           # Products UI
+      stock_page.py              # Stock UI placeholder
+      analytics_page.py          # Analytics UI and charts
+      settings_page.py           # Settings UI
+
+      components/
+        navbar.py                # sidebar or top navigation
+        tables.py                # styled QTableWidget helpers
+        dialogs.py               # confirmation dialogs
+        forms.py                 # reusable input rows
+
+    services/
+      auth_service.py            # login validation, role checks
+      analytics_service.py       # analytics queries, KPI calculations
+      export_service.py          # later CSV export
+      stock_service.py           # later stock logic
+
+    data/
+      database.py                # connect(), query helpers, db execution wrapper
+      init_db.py                 # create tables, seed default data
+      repositories/
+        users_repo.py            # CRUD users
+        orders_repo.py           # CRUD orders
+        customers_repo.py        # CRUD customers
+        products_repo.py         # CRUD products
+
+    utils/
+      validators.py              # email checks, numeric checks, required checks
+      formatting.py              # currency formatting, date formatting
+      permissions.py             # role to permission mapping
+      constants.py               # statuses, role names, default settings
+      logger.py                  # optional simple logging
+
+  storage/
+    orders.db                    # actual database file lives here
+
+What goes where (quick rules)
+
+app/main.py
+Only starts the app, loads stylesheet, opens login window.
+
+ui/
+Only UI layout and UI event wiring. No raw SQL inside UI files.
+
+data/
+Database connection, schema creation, and CRUD functions.
+
+services/
+Business logic that is bigger than one SQL call, for example analytics calculations, permission logic, or combining multiple queries.
+
+utils/
+Small helpers like validation, formatting, constants.
+
+resources/
+QSS, icons, images.
+
+storage/
+Database file and any exports later.

@@ -1,0 +1,27 @@
+Order Management App - Status Report
+====================================
+
+Overview
+- PyQt5 desktop dashboard with login, role-based access, and pages for orders/customers/products/analytics/stock/settings.
+- SQLite storage auto-creates/migrates with default admin and seed products.
+- Stock tracking implemented with reorder thresholds and a transaction log; orders reserve stock on create.
+
+Tests Run
+- Not run for this documentation update.
+
+Feature Status (app/*)
+- Login: default admin hint, bcrypt auth, role stored in session.
+- Dashboard: navigation between Orders/Customers/Products/Analytics/Stock/Settings.
+- Orders: create orders with customer/product selectors; status updates; search/filter; stock reservation with rollback on failure.
+- Customers: add/edit with validation; search/filter.
+- Products: add/edit with notes; admin-only delete with in-use guard.
+- Analytics: KPI cards and charts with date/product filters; export summary via Settings.
+- Stock: list stock, low-stock count, restock/consume/threshold updates, transaction history.
+- Settings: admin-only DB tools, exports, and user management (add/delete users/admins, change roles, last-admin safety).
+
+Database
+- SQLite at storage/orders.db; migrations handle older schemas; stock tables and product stock columns are added automatically.
+
+Notes
+- Clear Database in Settings removes orders/products/customers only; delete the DB file to reset users too.
+- Default credentials: admin / admin123.
